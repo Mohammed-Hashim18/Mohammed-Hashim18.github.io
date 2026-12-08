@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mohammed Bin Yahya</title>
+<meta name="description" content="Software engineer building Arabic-first AI agents, Flutter apps and full-stack products.">
+<meta property="og:title" content="Mohammed Bin Yahya, Software Engineer">
+<meta property="og:description" content="Arabic-first AI agents, Flutter apps, full-stack web.">
+<style>
+  :root{
+    --bg:#0b1416; --ink:#e6eeec; --text:#94a7a4; --dim:#5f7471;
+    --accent:#5eead4; --accent-bg:rgba(45,212,191,.10); --card:rgba(148,190,184,.06);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;background:var(--bg)}
+  body{margin:0;color:var(--text);
+    font:16px/1.65 "Inter",system-ui,-apple-system,"Segoe UI",Roboto,"Segoe UI Arabic","Noto Sans Arabic",sans-serif;
+    -webkit-font-smoothing:antialiased}
+  ::selection{background:var(--accent);color:var(--bg)}
+  a{color:inherit;text-decoration:none}
+  .spot{pointer-events:none;position:fixed;inset:0;z-index:0;transition:background .2s}
+  .page{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:0 48px;
+    display:flex;justify-content:space-between;gap:56px}
+  @media (max-width:1023px){ .page{display:block;padding:0 24px} }
+
+  /* left column */
+  header.side{position:sticky;top:0;height:100vh;width:46%;padding:96px 0;display:flex;flex-direction:column;justify-content:space-between}
+  @media (max-width:1023px){ header.side{position:static;height:auto;width:auto;padding:64px 0 24px} }
+  .ar{font-size:17px;color:var(--dim);margin:0 0 6px}
+  h1{margin:0;color:var(--ink);font-size:clamp(38px,5vw,50px);line-height:1.1;letter-spacing:-.025em;font-weight:700}
+  .role{margin:12px 0 0;color:var(--ink);font-size:20px;font-weight:500;letter-spacing:-.01em}
+  .tagline{margin:16px 0 0;max-width:340px}
+  .open{display:inline-flex;align-items:center;gap:8px;margin-top:22px;font-size:13px;color:var(--accent);
+    background:var(--accent-bg);padding:5px 12px;border-radius:999px}
+  .open i{width:7px;height:7px;border-radius:50%;background:var(--accent)}
+  nav.toc{margin-top:56px}
+  nav.toc ul{list-style:none;margin:0;padding:0}
+  nav.toc a{display:flex;align-items:center;gap:14px;padding:10px 0;font-size:12px;font-weight:700;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--dim)}
+  nav.toc a span{display:block;height:1px;width:32px;background:var(--dim);transition:all .2s}
+  nav.toc a:hover,nav.toc a.active{color:var(--ink)}
+  nav.toc a:hover span,nav.toc a.active span{width:64px;background:var(--ink)}
+  @media (max-width:1023px){ nav.toc{display:none} }
+  .social{display:flex;gap:20px;margin-top:32px;align-items:center}
+  .social a{color:var(--dim);transition:color .15s} .social a:hover{color:var(--ink)}
+  .social svg{width:24px;height:24px;display:block}
+
+  /* right column */
+  main{width:54%;padding:96px 0}
+  @media (max-width:1023px){ main{width:auto;padding:0 0 48px} }
+  section{margin-bottom:112px;scroll-margin-top:96px}
+  @media (max-width:1023px){ section{margin-bottom:80px} }
+  .sec-h{display:none}
+  @media (max-width:1023px){
+    .sec-h{display:block;position:sticky;top:0;z-index:3;margin:0 -24px 20px;padding:18px 24px;
+      background:rgba(11,20,22,.8);backdrop-filter:blur(8px);color:var(--ink);font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+  }
+  #about p{margin:0 0 16px}
+  #about b{color:var(--ink);font-weight:500}
+  #about a{color:var(--ink);font-weight:500} #about a:hover{color:var(--accent)}
+
+  /* cards */
+  .list{list-style:none;margin:0;padding:0}
+  .item{position:relative;display:grid;grid-template-columns:130px 1fr;gap:20px;padding:20px;margin:0 -20px 12px;border-radius:10px;
+    transition:background .2s, box-shadow .2s}
+  @media (max-width:640px){ .item{grid-template-columns:1fr;gap:8px;margin:0 0 28px;padding:0} }
+  @media (min-width:641px){
+    .list:hover .item{opacity:.55} .list .item:hover{opacity:1;background:var(--card);box-shadow:inset 0 1px 0 rgba(148,190,184,.08)}
+  }
+  .item .when{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--dim);padding-top:4px}
+  .item h3{margin:0;color:var(--ink);font-size:16px;font-weight:500;line-height:1.4}
+  .item h3 a::after{content:"";position:absolute;inset:0;border-radius:10px}
+  .item:hover h3, .item:focus-within h3{color:var(--accent)}
+  .item h3 .arr{display:inline-block;margin-left:4px;transition:transform .15s}
+  .item:hover h3 .arr{transform:translate(3px,-3px)}
+  .item .sub{color:var(--dim);font-size:15px}
+  .item p{margin:8px 0 0;font-size:14.5px}
+  .pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;list-style:none;padding:0}
+  .pills li{font-size:12px;font-weight:500;color:var(--accent);background:var(--accent-bg);padding:3px 11px;border-radius:999px}
+  .metric{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:13px;font-weight:500;color:var(--ink)}
+  .metric svg{width:14px;height:14px;color:var(--accent)}
+  .thumb{border:1px solid rgba(148,190,184,.14);border-radius:6px;overflow:hidden;background:#0f1c1f;aspect-ratio:16/10;align-self:start;margin-top:4px}
+  @media (max-width:640px){ .thumb{max-width:220px;order:2} }
+  .thumb svg,.thumb video{display:block;width:100%;height:100%;object-fit:cover}
+  .more{display:inline-flex;gap:6px;align-items:center;margin-top:20px;color:var(--ink);font-weight:600;font-size:15px}
+  .more:hover{color:var(--accent)} .more:hover .arr{transform:translateX(4px)} .more .arr{transition:transform .15s}
+
+  .demo{margin-top:8px;border-radius:10px;overflow:hidden;border:1px solid rgba(148,190,184,.14)}
+  .demo video{display:block;width:100%}
+  .cap{font-size:13px;color:var(--dim);margin-top:8px}
+
+  footer{font-size:14px;color:var(--dim);max-width:440px;padding-bottom:24px}
+  footer a{color:var(--text)} footer a:hover{color:var(--accent)}
+
+  /* fade in */
+  .fade{opacity:0;transform:translateY(10px);transition:opacity .6s ease, transform .6s ease}
+  .fade.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){ .fade{opacity:1;transform:none;transition:none} html{scroll-behavior:auto} }
+</style>
+</head>
+<body>
+<div class="spot" id="spot"></div>
+
+<div class="page">
+  <header class="side">
+    <div>
+      <p class="ar" lang="ar">محمد هاشم بن يحيى</p>
+      <h1>Mohammed Bin Yahya</h1>
+      <p class="role">Software Engineer · AI, Full-Stack, Mobile</p>
+      <p class="tagline">I build Arabic-first AI products and ship them, from the model to the app store.</p>
+      <span class="open"><i></i>Open to remote and relocation</span>
+      <nav class="toc" aria-label="Sections">
+        <ul>
+          <li><a href="#about"><span></span>About</a></li>
+          <li><a href="#experience"><span></span>Experience</a></li>
+          <li><a href="#projects"><span></span>Projects</a></li>
+          <li><a href="#demo"><span></span>Demo</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="social">
+      <a href="https://github.com/Mohammed-Hashim18" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5Z"/></svg></a>
+      <a href="https://www.linkedin.com/in/mohammed-bin-yahya-035936406/" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg></a>
+      <a href="mailto:mo.hashim.binyahya@gmail.com" aria-label="Email" title="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></svg></a>
+      <a href="Mohammed-Bin-Yahya-CV.pdf" aria-label="Resume" title="Resume (PDF)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2.5H6.5a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8Z"/><path d="M14 2.5V8h5.5M8.5 13h7M8.5 17h5"/></svg></a>
+    </div>
+  </header>
+
+  <main>
+    <section id="about" class="fade" aria-label="About me">
+      <h2 class="sec-h">About</h2>
+      <p>I'm a software engineer who likes taking an idea all the way to something people actually use. Right now I'm at <b>Etqan</b>, where I built <b>Salis</b>, our Arabic-first AI customer-support agent. It answers from each company's own documents, cites its sources, and hands off to a human when it isn't sure. It became the company's AI product.</p>
+      <p>I also ship the parts around the AI: I'm the main contributor to a production <b>Flutter</b> loyalty app for a Saudi cafe chain, and I build backends in <b>Python</b> and <b>TypeScript</b>. On the side I freelance for clients in Yemen and Saudi Arabia, from an offline library system at Seiyun University to AI workflows for a real-estate company.</p>
+      <p>I studied Computer Science at the <b>University of Delhi</b>. Outside work I'm finishing Google's AI certificate and Stanford's Machine Learning Specialization, and I spend too much time on cybersecurity labs.</p>
+    </section>
+
+    <section id="experience" class="fade" aria-label="Work experience">
+      <h2 class="sec-h">Experience</h2>
+      <ol class="list">
+        <li class="item">
+          <div class="when">2026 — Now</div>
+          <div>
+            <h3>Software Engineer · Etqan (Salis ERP)</h3>
+            <div class="sub">Intern → Software Engineer · Remote</div>
+            <p>Built Salis, a multi-tenant RAG support agent with cited answers, human handoff, web and messaging channels, and an automated eval suite. Main contributor to the BON Cafe Flutter app (OTP and biometric sign-in, Arabic RTL, CI/CD to both stores). Designing the new AI service platform; moved the ERP console to React.</p>
+            <ul class="pills"><li>Python</li><li>FastAPI</li><li>pgvector</li><li>promptfoo</li><li>Flutter</li><li>React</li><li>Docker</li></ul>
+          </div>
+        </li>
+        <li class="item">
+          <div class="when">2026 — Now</div>
+          <div>
+            <h3>Freelance Software Engineer</h3>
+            <div class="sub">Clients in Yemen and Saudi Arabia · Remote</div>
+            <p>AI business platform with LLM workflows for a real-estate firm; offline library and certificate systems for Seiyun University; a delivery-dispatch system on Cloud Run; a premium Salla store with a custom theme.</p>
+            <ul class="pills"><li>TypeScript</li><li>Hono</li><li>n8n</li><li>LLMs</li><li>Cloud Run</li><li>Tailwind</li></ul>
+          </div>
+        </li>
+        <li class="item">
+          <div class="when">2022 — 2025</div>
+          <div>
+            <h3>B.Sc. (Hons) Computer Science · University of Delhi</h3>
+            <div class="sub">New Delhi, India · First Division</div>
+          </div>
+        </li>
+      </ol>
+      <a class="more" href="Mohammed-Bin-Yahya-CV.pdf">View full résumé <span class="arr">→</span></a>
+    </section>
+
+    <section id="projects" class="fade" aria-label="Selected projects">
+      <h2 class="sec-h">Projects</h2>
+      <ul class="list">
+
+        <li class="item">
+          <div class="thumb" aria-hidden="true">
+            <svg viewBox="0 0 160 100"><rect width="160" height="100" fill="#0f1c1f"/>
+              <rect x="10" y="12" width="42" height="16" rx="3" fill="#1b2d30"/><rect x="10" y="36" width="42" height="16" rx="3" fill="#1b2d30"/>
+              <rect x="62" y="22" width="36" height="22" rx="4" fill="rgba(45,212,191,.18)" stroke="#5eead4"/>
+              <rect x="108" y="8" width="42" height="14" rx="3" fill="#1b2d30"/><rect x="108" y="27" width="42" height="14" rx="3" fill="#1b2d30"/><rect x="108" y="46" width="42" height="14" rx="3" fill="#1b2d30"/>
+              <rect x="40" y="70" width="110" height="18" rx="3" fill="#1b2d30"/>
+              <path d="M52 20h10M52 44h10M98 33h10M80 44v26" stroke="#5f7471" stroke-width="1.5"/>
+              <circle cx="80" cy="33" r="3" fill="#5eead4"/></svg>
+          </div>
+          <div>
+            <h3>Salis AI support agent</h3>
+            <p>Arabic-first RAG agent for businesses on Salis ERP. Retrieves from each tenant's documents, answers with citations, hands off to a human when unsure, and runs an eval suite on every change. Private company code; happy to walk through the design.</p>
+            <span class="metric"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Became the company's AI product</span>
+            <ul class="pills"><li>FastAPI</li><li>PostgreSQL</li><li>pgvector</li><li>promptfoo</li><li>Caddy</li></ul>
+          </div>
+        </li>
+
+        <li class="item">
+          <div class="thumb" aria-hidden="true">
+            <svg viewBox="0 0 160 100"><rect width="160" height="100" fill="#0f1c1f"/>
+              <rect x="14" y="10" width="40" height="80" rx="6" fill="#1b2d30"/><rect x="20" y="18" width="28" height="10" rx="2" fill="#5eead4" opacity=".7"/>
+              <rect x="20" y="34" width="28" height="18" rx="2" fill="#243a3e"/><rect x="20" y="58" width="12" height="4" rx="2" fill="#5f7471"/>
+              <rect x="64" y="22" width="84" height="8" rx="2" fill="#243a3e"/><rect x="64" y="38" width="60" height="8" rx="2" fill="#243a3e"/>
+              <text x="64" y="72" fill="#5eead4" font-size="20" font-family="system-ui" font-weight="700">225+</text><text x="64" y="86" fill="#5f7471" font-size="9" font-family="system-ui">tests passing</text></svg>
+          </div>
+          <div>
+            <h3>Maktaba, university library system</h3>
+            <p>Offline Arabic library-management system for the Faculty of Medicine and Health Sciences library at Seiyun University, shipped as an encrypted, machine-locked licensed build.</p>
+            <span class="metric"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>In use at the library · 225+ automated tests</span>
+            <ul class="pills"><li>TypeScript</li><li>Hono</li><li>Drizzle</li><li>SQLite</li><li>Vitest</li></ul>
+          </div>
+        </li>
+
+        <li class="item">
+          <div class="thumb"><video src="assets/learnthroughgames-demo.mp4" muted loop playsinline preload="metadata" onmouseenter="this.play()" onmouseleave="this.pause()"></video></div>
+          <div>
+            <h3><a href="https://github.com/Mohammed-Hashim18/LearnThroughGames">LearnThroughGames <span class="arr">↗</span></a></h3>
+            <p>Open-source companion that brings a learner's own study questions into the games they already play. Built with my team at the Shiraa Hackathon 2026.</p>
+            <span class="metric"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5 14.9 8.4l6.5.9-4.7 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5L2.6 9.3l6.5-.9Z"/></svg>Apache-2.0 · CI and tagged releases</span>
+            <ul class="pills"><li>TypeScript</li><li>pnpm</li><li>Turborepo</li><li>GitHub Actions</li></ul>
+          </div>
+        </li>
+
+        <li class="item">
+          <div class="thumb" aria-hidden="true">
+            <svg viewBox="0 0 160 100"><rect width="160" height="100" fill="#0f1c1f"/>
+              <rect x="56" y="8" width="48" height="84" rx="8" fill="#1b2d30"/><rect x="62" y="18" width="36" height="22" rx="3" fill="#5eead4" opacity=".75"/>
+              <circle cx="80" cy="56" r="9" fill="none" stroke="#5eead4" stroke-width="2"/><path d="M76 56h8M80 52v8" stroke="#5eead4" stroke-width="2"/>
+              <rect x="62" y="72" width="36" height="8" rx="4" fill="#243a3e"/></svg>
+          </div>
+          <div>
+            <h3>BON Cafe loyalty app</h3>
+            <p>Loyalty and ordering app for a Saudi cafe chain. OTP and biometric sign-in through the company identity service, Arabic right-to-left UI, Patrol integration tests.</p>
+            <span class="metric"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Automated releases to Google Play and the App Store</span>
+            <ul class="pills"><li>Flutter</li><li>Patrol</li><li>fastlane</li></ul>
+          </div>
+        </li>
+
+        <li class="item">
+          <div class="thumb" aria-hidden="true">
+            <svg viewBox="0 0 160 100"><rect width="160" height="100" fill="#0f1c1f"/>
+              <rect x="12" y="14" width="56" height="16" rx="8" fill="#243a3e"/><rect x="92" y="38" width="56" height="16" rx="8" fill="rgba(45,212,191,.25)"/>
+              <rect x="12" y="62" width="70" height="16" rx="8" fill="#243a3e"/>
+              <circle cx="128" cy="78" r="9" fill="none" stroke="#5eead4" stroke-width="2"/><path d="M124 78l3 3 5-6" stroke="#5eead4" stroke-width="2" fill="none"/></svg>
+          </div>
+          <div>
+            <h3>AI business platform for Afaq Real Estate</h3>
+            <p>Arabic employee and executive portals with LLM workflows that classify incoming messages, extract tasks, summarise threads and write a daily executive report.</p>
+            <span class="metric"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Production MVP, delivered over several feedback rounds</span>
+            <ul class="pills"><li>n8n</li><li>LLMs</li><li>JavaScript</li><li>Apps Script</li></ul>
+          </div>
+        </li>
+
+        <li class="item">
+          <div class="thumb" aria-hidden="true">
+            <svg viewBox="0 0 160 100"><rect width="160" height="100" fill="#0f1c1f"/>
+              <path d="M18 78 C48 30, 82 88, 140 22" stroke="#5eead4" stroke-width="2" fill="none" stroke-dasharray="4 4"/>
+              <circle cx="18" cy="78" r="5" fill="#5eead4"/><circle cx="140" cy="22" r="5" fill="#5eead4"/>
+              <rect x="96" y="62" width="52" height="26" rx="4" fill="#1b2d30"/><rect x="102" y="69" width="30" height="4" rx="2" fill="#5f7471"/><rect x="102" y="77" width="20" height="4" rx="2" fill="#5f7471"/></svg>
+          </div>
+          <div>
+            <h3>Delivery dispatch system</h3>
+            <p>Replaced a delivery company's Excel workflow with a backend, a web dashboard for dispatchers and a mobile app for drivers.</p>
+            <span class="metric"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Running on Google Cloud Run</span>
+            <ul class="pills"><li>Cloud Run</li><li>Backend</li><li>Web</li><li>Mobile</li></ul>
+          </div>
+        </li>
+      </ul>
+      <a class="more" href="https://github.com/Mohammed-Hashim18">More on GitHub <span class="arr">→</span></a>
+    </section>
+
+    <section id="demo" class="fade" aria-label="Demo video">
+      <h2 class="sec-h">Demo</h2>
+      <div class="demo"><video src="assets/learnthroughgames-demo.mp4" controls preload="metadata" playsinline></video></div>
+      <p class="cap">LearnThroughGames in action: study questions inside the game.</p>
+    </section>
+
+    <footer>
+      <p>Based in Seiyun, Yemen. Open to remote roles and to relocation. Say hi at <a href="mailto:mo.hashim.binyahya@gmail.com">mo.hashim.binyahya@gmail.com</a>.</p>
+      <p>Hand-built with plain HTML and CSS, no frameworks.</p>
+    </footer>
+  </main>
+</div>
+
+<script>
+  // cursor spotlight (desktop only)
+  const spot=document.getElementById('spot');
+  if(matchMedia('(pointer:fine)').matches){
+    addEventListener('pointermove',e=>{
+      spot.style.background=`radial-gradient(600px at ${e.clientX}px ${e.clientY}px, rgba(45,212,191,.07), transparent 80%)`;
+    });
+  }
+  // fade-in on scroll
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});
+  document.querySelectorAll('.fade').forEach(el=>io.observe(el));
+  // active section in left nav
+  const links=[...document.querySelectorAll('nav.toc a')];
+  const secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+  const nav=new IntersectionObserver(es=>es.forEach(e=>{
+    if(e.isIntersecting){links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id))}
+  }),{rootMargin:'-40% 0px -55% 0px'});
+  secs.forEach(s=>s&&nav.observe(s));
+</script>
+</body>
+</html>
